@@ -106,6 +106,23 @@
         ];
         runtimePkgs = [ (self.wrappers.yazi.wrap { inherit pkgs; }) ];
       };
+      config.specs.dap = {
+        data = with pkgs.vimPlugins; [
+          nvim-dap
+          nvim-dap-ui
+          nvim-dap-virtual-text
+        ];
+        runtimePkgs = with pkgs; [
+          vscode-js-debug
+        ];
+      };
+
+      config.specs.test = {
+        data = with pkgs.vimPlugins; [
+          neotest
+          neotest-vitest
+        ];
+      };
 
       config.runtimePkgs = [ ] ++ config.specCollect (acc: v: acc ++ v.runtimePkgs or [ ]) [ ];
     };

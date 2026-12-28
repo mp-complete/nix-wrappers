@@ -37,34 +37,46 @@
     (snacks.setup opts)
     ;; files
     (do
-      (keymap.add :<leader><space> snacks.picker.smart
+      (keymap.add :<leader><space>
+                  #(snacks.picker.smart {:layout {:preset :ivy}})
                   {:hidden true :desc "Smart Find"})
-      (keymap.add "<leader>," snacks.picker.buffers
+      (keymap.add "<leader>,"
+                  #(snacks.picker.buffers {:layout {:preset :ivy_split}})
                   {:hidden true :desc :Buffers})
-      (keymap.add :<leader>/ snacks.picker.grep {:hidden true :desc :Grep})
       (keymap.map :<leader>ff #(snacks.picker.files {}) {:desc "Find Files"})
       (keymap.add :<leader>fr #(snacks.picker.recent {}) {:desc "Recent Files"}))
+    ;; buffers
+    (keymap.add :<leader>bb #(snacks.picker.buffers) {:desc "Find Buffers"})
     ;; search
     (do
-      (keymap.add :<leader>sk snacks.picker.keymaps {:desc :Keymaps})
-      (keymap.add "<leader>s\"" snacks.picker.registers {:desc :Registers})
-      (keymap.add :<leader>sj snacks.picker.jumps {:desc :Jumps})
-      (keymap.add :<leader>sl snacks.picker.lines {:desc :Lines})
-      (keymap.add :<leader>sm snacks.picker.marks {:desc :Marks}))
-    (keymap.add :<leader>uc snacks.picker.colorschemes {:desc :Colorschemes})
-    (keymap.add :<leader>sh snacks.picker.help {:desc :Help})
+      (keymap.add :<leader>sk #(snacks.picker.keymaps) {:desc :Keymaps})
+      (keymap.add "<leader>s\"" #(snacks.picker.registers) {:desc :Registers})
+      (keymap.add :<leader>sj #(snacks.picker.jumps) {:desc :Jumps})
+      (keymap.add :<leader>sl #(snacks.picker.lines) {:desc :Lines})
+      (keymap.add :<leader>sm #(snacks.picker.marks) {:desc :Marks})
+      (keymap.add :<leader>/ #(snacks.picker.grep) {:hidden true :desc :Grep})
+      (keymap.add :<leader>sg #(snacks.picker.grep) {:desc "Live Grep"})
+      (keymap.add :<leader>sG #(snacks.picker.grep {:live false}) {:desc :Grep})
+      (keymap.add :<leader>sw #(snacks.picker.grep-word)
+                  {:mode [:n :x] :desc "Grep selection or word"})
+      (keymap.add :<leader>sR #(snacks.picker.resume) {:desc "Resume Search"})
+      (keymap.add :<leader>sh #(snacks.picker.search-history)
+                  {:desc "Search History"})
+      (keymap.add :<leader>sz #(snacks.picker.undo) {:desc "Undo Tree"})
+      (keymap.add :<leader>sh #(snacks.picker.help) {:desc :Help}))
+    (keymap.add :<leader>uc #(snacks.picker.colorschemes) {:desc :Colorschemes})
     (au.on! :LspAttach
             {:callback (fn [ev]
                          (let [bufmap (fn [lhs rhs opts?]
                                         (let [opts (or opts? {})]
                                           (set opts.buffer ev.buf)
                                           (keymap.map lhs rhs opts)))]
-                           (bufmap :gd snacks.picker.lsp_definitions
+                           (bufmap :gd #(snacks.picker.lsp_definitions)
                                    {:desc "Find Definitions"})
-                           (bufmap :grr snacks.picker.lsp_references
+                           (bufmap :grr #(snacks.picker.lsp_references)
                                    {:desc "Find References"})
                            ;; lsp symbols
-                           (bufmap :grs snacks.picker.lsp_symbols
+                           (bufmap :grs #(snacks.picker.lsp_symbols)
                                    {:desc "Search Lsp Symbols"})))})
     (keymap.add "<leader>;"
                 #(snacks.picker.commands {:layout {:preset :vscode}

@@ -1,6 +1,8 @@
 (local lze (require :lze))
 
-(lze.load [(require :plugins.editor)
-           (require :plugins.coding)
-           (require :plugins.theme)
-           (require :plugins.interface)])
+(lze.load [{:import :plugins.editor}
+           {:import :plugins.coding}
+           {:import :plugins.theme}
+           {:import :plugins.interface}
+           {:import :plugins.debug}
+           {:import :plugins.test}])
