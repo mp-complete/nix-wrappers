@@ -17,5 +17,6 @@
 [{:name :nvim-treesitter :lazy false : after}
  {:name :nvim-treesitter-context
   :after (fn []
+           (set vim.g.ts_context_enabled false)
            (let [tsc (require :treesitter-context)]
-             (tsc.setup {:enable true})))}]
+             (tsc.setup {:enable vim.g.ts_context_enabled})))}]

@@ -72,6 +72,7 @@
           mini-pairs
           mini-ai
           trouble-nvim
+          todo-comments-nvim
           ts-comments-nvim
           nfnl
           nvim-paredit
